@@ -1,0 +1,95 @@
+{
+    "content": [
+        {
+            "id": 1,
+            "title": "tour1.title",
+            "description": "tour1.description",
+            "duration": "tour1.duration",
+            "visitors": "tour1.visitors",
+            "cover_url": "https://images.unsplash.com/photo-1589285180754-b2f91f3dcf2c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+            "days": [
+                {
+                    "id": 1,
+                    "title": "tour1.day1.title",
+                    "plans": [
+                        "tour1.day1.plan1",
+                        "tour1.day1.plan2"
+                    ],
+                    "stops": [
+                        {
+                            "title": "tour1.day1.stop1.title",
+                            "plans": [
+                                "tour1.day1.stop1.plan1",
+                                "tour1.day1.stop1.plan2",
+                                "tour1.day1.stop1.plan3"
+                            ]
+                        }
+                    ],
+                    "end": "tour1.day1.end",
+                    "cover_url": "https://images.unsplash.com/photo-1601132231377-380b7d2ac800?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
+                },
+                {
+                    "id": 2,
+                    "title": "tour1.day2.title",
+                    "plans": [
+                        "tour1.day2.plan1",
+                        "tour1.day2.plan2"
+                    ],
+                    "stops": [
+                        {
+                            "title": "tour1.day2.stop1.title",
+                            "plans": [
+                                "tour1.day2.stop1.plan1",
+                                "tour1.day2.stop1.plan2"
+                            ]
+                        },
+                        {
+                            "title": "tour1.day2.stop2.title",
+                            "plans": [
+                                "tour1.day2.stop2.plan1",
+                                "tour1.day2.stop2.plan2"
+                            ]
+                        },
+                        {
+                            "title": "tour1.day2.stop3.title",
+                            "plans": [
+                                "tour1.day2.stop3.plan1"
+                            ]
+                        }
+                    ],
+                    "end": "tour1.day2.end",
+                    "cover_url": "https://images.unsplash.com/photo-1536882832344-45770c047561?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "title": "tour2.title",
+            "description": "tour2.description",
+            "duration": "tour2.duration",
+            "visitors": "tour2.visitors",
+            "cover_url": null,
+            "days": [
+                {
+                    "id": 1,
+                    "title": "tour2.day1.title",
+                    "plans": [
+                        "tour2.day1.plan1",
+                        "tour2.day1.plan2"
+                    ],
+                    "stops": [
+                        {
+                            "title": "tour2.day1.stop1.title",
+                            "plans": [
+                                "tour2.day1.stop1.plan1",
+                                "tour2.day1.stop1.plan2"
+                            ]
+                        }
+                    ],
+                    "end": "tour2.day1.end",
+                    "cover_url": "https://images.unsplash.com/photo-1601132231377-380b7d2ac800?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,21 @@
+{
+    "main": {
+        "title": "Unforgettable tours",
+        "description": "Open up fascinating places with our proffesional guides",
+        "action": "Watch tours"
+    },
+    "tours": {
+        "title": "Our tours",
+        "more": "More"
+    },
+    "about": {
+        "title": "About us",
+        "description": "We are a team of professional guides with years of experience, passionate about their craft, and knowledgeable about every corner of our routes. Our mission is to make every excursion unforgettable and educational.\n\nWe offer a personalized approach to each group, flexible schedules, and comprehensive programs suitable for both seasoned travelers and those just beginning to discover new places."
+    },
+    "contacts": {
+        "title": "Contacts",
+        "phone": "Phone",
+        "email": "Email",
+        "address": "Address"
+    }
+}

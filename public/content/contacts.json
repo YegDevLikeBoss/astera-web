@@ -1,0 +1,60 @@
+{
+    "content": {
+        "phone": [
+            "+995 5555535",
+            "+995 5555535"
+        ],
+        "email": [
+            "ltd@gmail.com",
+            "ltd.@gmail.com"
+        ],
+        "address": [
+            "address1",
+            "address2"
+        ],
+        "workingHours": [
+            {
+                "name": "working-hour1",
+                "value": "10:00 - 18:00"
+            },
+            {
+                "name": "working-hour2",
+                "value": "10:00 - 16:00"
+            },
+            {
+                "name": "working-hour3",
+                "value": "working-hour3.value"
+            }
+        ],
+        "translations": {
+            "en": {
+                "address1": "Yerevan, street 101",
+                "address2": "",
+                "working-hour1": "",
+                "working-hour2": "",
+                "working-hour3": ""
+            },
+            "ru": {
+                "address1": "Ереван улица 101",
+                "address2": "",
+                "working-hour1": "",
+                "working-hour2": "",
+                "working-hour3": ""
+            },
+            "am": {
+                "address1": "Երևան փողոց 101",
+                "address2": "",
+                "working-hour1": "",
+                "working-hour2": "",
+                "working-hour3": ""
+            },
+            "ge": {
+                "address1": "ერევანი ქუჩა 101",
+                "address2": "",
+                "working-hour1": "",
+                "working-hour2": "",
+                "working-hour3": ""
+            }
+        }
+    }
+}

@@ -3,6 +3,8 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route } from "react-router";
 import './index.css';
 import './reset.css';
+import './global.css';
+import './utilities.css';
 import App from './App';
 import Main from './views/Main';
 import Tour from './views/Tour';

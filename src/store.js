@@ -12,6 +12,7 @@ export const DataProvider = ({ children }) => {
     const [contacts, setContacts] = useState(null);
 
     useEffect(() => {
+        console.log("fetch header");
         fetch(`/content/header_${lang}.json`)
             .then((res) => res.json())
             .then((json) => setHeader(json))
@@ -25,6 +26,7 @@ export const DataProvider = ({ children }) => {
     }, [lang]);
 
     useEffect(() => {
+        console.log("fetch footer");
         fetch(`/content/footer_${lang}.json`)
             .then((res) => res.json())
             .then((json) => setFooter(json))
@@ -36,6 +38,7 @@ export const DataProvider = ({ children }) => {
     }, [lang]);
 
     useEffect(() => {
+        console.log("fetch main");
         fetch(`/content/main_${lang}.json`)
             .then((res) => res.json())
             .then((json) => setMain(json))
@@ -67,21 +70,24 @@ export const DataProvider = ({ children }) => {
     }, [lang]);
 
     useEffect(() => {
+        console.log("fetch tours");
         fetch("/content/tours.json")
             .then((res) => res.json())
             .then((json) => setTours(json))
             .catch((_) => setTours({
                 content: []
             }))
-    });
+    }, [lang]);
 
     useEffect(() => {
+        console.log("fetch tours locale");
         fetch(`/content/locales/tours_${lang}.json`)
             .then(res => res.json())
             .then(setTourTranslations);
     }, [lang]);
 
     useEffect(() => {
+        console.log("fetch contacts");
         fetch("/content/contacts.json")
             .then((res) => res.json())
             .then((json) => setContacts(json))
@@ -113,7 +119,7 @@ export const DataProvider = ({ children }) => {
                     }
                 }
             }))
-    });
+    }, [lang]);
 
     return (
         <DataContext.Provider value={{ main, header, footer, lang, tours, tourTranslations, contacts, setLang }}>

@@ -8,14 +8,20 @@ export default function MainTourCard({
 
     return (
         <li className={style.container}>
-            <img src={(cover_url !== undefined && cover_url !== null) ? cover_url : fallbackImage} style={{ maxWidth: "150px" }} alt="tour" />
-            <h3>{title}</h3>
-            <p>{description}</p>
-            {duration || visitors ? <div>
-                {duration ? <p>{duration}</p> : null}
-                {visitors ? <p>{visitors}</p> : null}
-            </div> : null}
-            <Link to={`/tours/${id}`}>{more}</Link>
+            <img src={(cover_url !== undefined && cover_url !== null) ? cover_url : fallbackImage} alt="tour" />
+            <div className={style.textPanel}>
+                <div className="flex flex-col">
+                    <h3 className={style.title}>{title}</h3>
+                    <p className={style.description}>{description}</p>
+                </div>
+                <div>
+                    {duration || visitors ? <div className={`flex flex-row ${style.properties}`}>
+                        {duration ? <p className={`${style.prop} ${style.duration}`}>{duration}</p> : null}
+                        {visitors ? <p className={`${style.prop} ${style.visitors}`}>{visitors}</p> : null}
+                    </div> : null}
+                    <Link to={`/tours/${id}`} className={style.actionLink}>{more}</Link>
+                </div>
+            </div>
         </li>
     )
 }

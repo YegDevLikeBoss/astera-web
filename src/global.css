@@ -27,6 +27,9 @@
     --default-font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     --default-transition-duration: 150ms;
     --font-weight-medium: 500;
+    --gap-30: 30px;
+    --main-page-product-gap: var(--gap-30);
+    --spacing: 0.25rem;
 }
 
 body {

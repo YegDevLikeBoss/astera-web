@@ -1,0 +1,24 @@
+.container {
+    flex: 1 1 0px;
+    padding: 24px;
+    background-color: var(--grey-2xlt);
+    transition-duration: var(--default-transition-duration);
+    border-radius: 10px;
+}
+
+.container:hover {
+    background-color: var(--grey-xlt);
+}
+
+.title {
+    margin-top: 16px;
+    color: var(--color-main);
+    font-size: var(--text-xl);
+    line-height: calc(1.75/1.25);
+    font-weight: var(--font-weight-medium);
+}
+
+.description {
+    margin-top: 8px;
+    color: var(--grey);
+}

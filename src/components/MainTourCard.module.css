@@ -1,0 +1,5 @@
+.container {
+    border: 1px solid black;
+    flex: 1 1 0px;
+    min-width: calc(50% - calc(var(--main-page-product-gap) / 2));
+}

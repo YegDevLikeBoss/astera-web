@@ -1,0 +1,126 @@
+.mainSection {
+    background: #2B7FFF;
+    background: linear-gradient(180deg, var(--color-main) 0%, var(--color-main-lt) 100%);
+    width: 100%;
+}
+
+.mainContainer {
+    padding-block: calc(var(--padding-v) / 2);
+    padding-inline: calc(var(--spacing) * 6);
+    max-width: var(--container-lg);
+    width: 100%;
+}
+
+.mainTitle {
+    font-weight: var(--font-weight-medium);
+    font-size: var(--text-5xl);
+    line-height: 1;
+    color: white;
+}
+
+.mainDescription {
+    margin-top: 24px;
+    font-size: var(--text-xl);
+    line-height: calc(1.75 / 1.25);
+    color: white;
+}
+
+.mainAction {
+    margin-top: 32px;
+    padding: 12px 32px;
+    background-color: var(--color-accent);
+    transition-duration: var(--default-transition-duration);
+    border-radius: 10px;
+    color: white;
+}
+
+.mainAction:hover {
+    background-color: var(--color-accent-dk);
+}
+
+.toursSection {
+    width: 100%;
+}
+
+.toursContainer {
+    padding-block: var(--padding-v);
+    padding-inline: calc(var(--spacing) * 6);
+    max-width: var(--container-lg);
+    width: 100%;
+}
+
+.toursTitle {
+    color: var(--color-main);
+    font-size: var(--text-4xl);
+    line-height: calc(2.5/2.25);
+    font-weight: var(--font-weight-medium);
+}
+
+.toursList {
+    width: 100%;
+    gap: var(--main-page-product-gap);
+    margin-top: 48px;
+    flex-wrap: wrap;
+    width: 100%;
+    align-items: stretch;
+}
+
+.aboutSection {
+    width: 100%;
+    background-color: var(--grey-2xlt);
+}
+
+.aboutContainer {
+    padding-block: var(--padding-v);
+    padding-inline: calc(var(--spacing) * 6);
+    max-width: var(--container-md);
+    width: 100%;
+}
+
+.aboutTitle {
+    font-size: var(--text-4xl);
+    line-height: calc(2.5/2.25);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-main);
+}
+
+.aboutPanel {
+    margin-top: 32px;
+    padding: 32px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1),
+        0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.aboutDescription {
+    color: var(--grey);
+    white-space: pre-line;
+    line-height: 1.625;
+    font-size: var(--text-lg);
+}
+
+.contactsSection {
+    width: 100%;
+}
+
+.contactsContainer {
+    padding-block: var(--padding-v);
+    padding-inline: calc(var(--spacing) * 6);
+    max-width: var(--container-md);
+    width: 100%;
+}
+
+.contactsTitle {
+    font-size: var(--text-4xl);
+    line-height: calc(2.5/2.25);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-main);
+}
+
+.contactsList {
+    width: 100%;
+    margin-top: 48px;
+    gap: 35px;
+    align-items: stretch;
+}

@@ -1,0 +1,16 @@
+.footer {
+    background-color: var(--color-main);
+    width: 100%;
+}
+
+.container {
+    padding-block: 32px;
+    padding-inline: calc(var(--spacing) * 6);
+    max-width: var(--container-md);
+    width: 100%;
+}
+
+.copyright {
+    color: white;
+    opacity: 80%;
+}

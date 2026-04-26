@@ -26,6 +26,7 @@ export default function Dropdown({
         }
 
         document.addEventListener("mousedown", handleClick);
+        document.addEventListener("scroll", handleClick);
         return () => document.removeEventListener("mousedown", handleClick);
     }, [open]);
 

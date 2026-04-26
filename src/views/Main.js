@@ -28,7 +28,7 @@ export default function Main() {
                 <section className={`flex flex-col center ${style.toursSection}`}>
                     <div id="tours" className={`flex flex-col center ${style.toursContainer}`}>
                         <h2 className={style.toursTitle}>{main.tours.title}</h2>
-                        {tours ? <ul className={`flex flex-row center ${style.toursList}`}>{tourList(tours)}</ul> : null}
+                        {tours ? <ul className={`flex center ${style.toursList}`}>{tourList(tours)}</ul> : null}
                     </div>
                 </section>
                 <section className={`flex flex-col center ${style.aboutSection}`}>
@@ -42,7 +42,7 @@ export default function Main() {
                 <section className={`flex flex-col center ${style.contactsSection}`}>
                     <div id="contacts" className={`flex flex-col center ${style.contactsContainer}`} >
                         <h2 className={style.contactsTitle}>{main.contacts.title}</h2>
-                        {contacts ? <div className={`flex flex-row center ${style.contactsList}`}>
+                        {contacts ? <div className={`flex center ${style.contactsList}`}>
                             <MainContactItem icon={phoneSvg} name={main.contacts.phone} value={contacts.content.phone[0]} />
                             <MainContactItem icon={emailSvg} name={main.contacts.email} value={contacts.content.email[0]} />
                             <MainContactItem icon={addressSvg} name={main.contacts.address} value={

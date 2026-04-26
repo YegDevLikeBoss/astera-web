@@ -1,3 +1,23 @@
+@media screen and (max-width: 768px) {
+    .contactsList {
+        flex-direction: column;
+    }
+
+    .toursList {
+        flex-direction: column;
+    }
+}
+
+@media screen and (min-width: 768px) {
+    .contactsList {
+        flex-direction: row;
+    }
+
+    .toursList {
+        flex-direction: row;
+    }
+}
+
 .mainSection {
     background: #2B7FFF;
     background: linear-gradient(180deg, var(--color-main) 0%, var(--color-main-lt) 100%);
@@ -9,6 +29,7 @@
     padding-inline: calc(var(--spacing) * 6);
     max-width: var(--container-lg);
     width: 100%;
+    text-align: center;
 }
 
 .mainTitle {

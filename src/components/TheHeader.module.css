@@ -11,7 +11,8 @@
 }
 
 .headerContainer {
-    height: 100%;
+    width: 100%;
+    max-width: var(--container-lg);
     padding: 16px var(--padding-h);
     height: inherit;
 }

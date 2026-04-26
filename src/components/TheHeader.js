@@ -25,7 +25,7 @@ export default function TheHeader() {
     return (
         <header className={`flex flex-col center ${style.header}`}>
             {header ? <div className={`flex flex-row center flex-justify-space-between ${style.headerContainer}`}>
-                <Link to="/" className={style.mainLink}><img className={style.logo} src="logo192_white.png" alt="ASTERA"></img></Link>
+                <Link to="/" className={style.mainLink}><img className={style.logo} src="/logo192_white.png" alt="ASTERA"></img></Link>
                 <div className={`flex flexRow center ${style.headerRight}`}>
                     {contacts ? <div className={`flex flex-col ${style.headerContacts}`}>
                         {contacts.content.phone ? <a href={`tel:${contacts.content.phone[0]}`} className={style.headerContactItem}>{contacts.content.phone[0]}</a> : null}

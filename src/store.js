@@ -14,59 +14,87 @@ export const DataProvider = ({ children }) => {
     useEffect(() => {
         console.log("fetch header");
         fetch(`/content/header_${lang}.json`)
-            .then((res) => res.json())
-            .then((json) => setHeader(json))
-            .catch((_) => setHeader({
-                content: {
-                    tours: "Tours",
-                    about: "About us",
-                    contacts: "Contacts"
+            .then((res) => {
+                if (!res.ok) {
+                    throw new Error("Locale for header not found");
                 }
-            }))
+                return res.json();
+            })
+            .then((json) => setHeader(json))
+            .catch((_) => {
+                console.warn(`Locale ${lang} for header not found, fallback to default`);
+
+                setHeader({
+                    content: {
+                        tours: "Tours",
+                        about: "About us",
+                        contacts: "Contacts"
+                    }
+                })
+            })
     }, [lang]);
 
     useEffect(() => {
         console.log("fetch footer");
         fetch(`/content/footer_${lang}.json`)
-            .then((res) => res.json())
-            .then((json) => setFooter(json))
-            .catch((_) => setFooter({
-                content: {
-                    copyright: "© 2026 Astera. All rights reserved."
+            .then((res) => {
+                if (!res.ok) {
+                    throw new Error("Locale for footer not found");
                 }
-            }))
+                return res.json();
+            })
+            .then((json) => setFooter(json))
+            .catch((_) => {
+                console.warn(`Locale ${lang} for footer not found, fallback to default`);
+
+                setFooter({
+                    content: {
+                        copyright: "© 2026 Astera. All rights reserved."
+                    }
+                })
+            })
     }, [lang]);
 
     useEffect(() => {
         console.log("fetch main");
         fetch(`/content/main_${lang}.json`)
-            .then((res) => res.json())
-            .then((json) => setMain(json))
-            .catch((_) => setMain({
-                header: {
-                    tours: "Tours",
-                    about: "About us",
-                    contacts: "Contacts"
-                },
-                main: {
-                    title: "Unforgettable tours",
-                    description: "Open up fascinating places with our proffesional guides",
-                    action: "Watch tours"
-                },
-                tours: {
-                    title: "Our tours"
-                },
-                about: {
-                    title: "About us",
-                    description: "We are a team of professional guides with years of experience, passionate about their craft, and knowledgeable about every corner of our routes. Our mission is to make every excursion unforgettable and educational.\n\nWe offer a personalized approach to each group, flexible schedules, and comprehensive programs suitable for both seasoned travelers and those just beginning to discover new places."
-                },
-                contacts: {
-                    title: "Contacts",
-                    phone: "Phone",
-                    email: "Email",
-                    address: "Address"
+            .then((res) => {
+                if (!res.ok) {
+                    throw new Error("Locale for main not found");
                 }
-            }));
+                return res.json();
+            })
+            .then((json) => setMain(json))
+            .catch((_) => {
+                console.warn(`Locale ${lang} for main not found, fallback to default`);
+
+                setMain({
+                    header: {
+                        tours: "Tours",
+                        about: "About us",
+                        contacts: "Contacts"
+                    },
+                    main: {
+                        title: "Unforgettable tours",
+                        description: "Open up fascinating places with our proffesional guides",
+                        action: "Watch tours"
+                    },
+                    tours: {
+                        title: "Our tours",
+                        more: "More"
+                    },
+                    about: {
+                        title: "About us",
+                        description: "We are a team of professional guides with years of experience, passionate about their craft, and knowledgeable about every corner of our routes. Our mission is to make every excursion unforgettable and educational.\n\nWe offer a personalized approach to each group, flexible schedules, and comprehensive programs suitable for both seasoned travelers and those just beginning to discover new places."
+                    },
+                    contacts: {
+                        title: "Contacts",
+                        phone: "Phone",
+                        email: "Email",
+                        address: "Address"
+                    }
+                })
+            });
     }, [lang]);
 
     useEffect(() => {
@@ -82,8 +110,16 @@ export const DataProvider = ({ children }) => {
     useEffect(() => {
         console.log("fetch tours locale");
         fetch(`/content/locales/tours_${lang}.json`)
-            .then(res => res.json())
-            .then(setTourTranslations);
+            .then((res) => {
+                if (!res.ok) {
+                    throw new Error("Locale for tour not found");
+                }
+                return res.json();
+            })
+            .then(setTourTranslations)
+            .catch((_) => {
+                console.warn(`Locale ${lang} for tours not found, fallback to default`);
+            });
     }, [lang]);
 
     useEffect(() => {

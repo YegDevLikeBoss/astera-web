@@ -10,6 +10,7 @@ export const DataProvider = ({ children }) => {
     const [header, setHeader] = useState(null);
     const [footer, setFooter] = useState(null);
     const [contacts, setContacts] = useState(null);
+    const [tour, setTour] = useState(null);
 
     useEffect(() => {
         console.log("fetch header");
@@ -123,6 +124,30 @@ export const DataProvider = ({ children }) => {
     }, [lang]);
 
     useEffect(() => {
+        console.log("fetch tour");
+        fetch(`/content/tour_${lang}.json`)
+            .then((res) => {
+                if (!res.ok) {
+                    throw new Error("Locale for tour not found");
+                }
+                return res.json();
+            })
+            .then((json) => setTour(json))
+            .catch((_) => {
+                console.warn(`Locale ${lang} for tour not found, fallback to default`);
+
+                setTour({
+                    contact: {
+                        question: "Ready to travel?",
+                        message: "Contact us for booking or further details",
+                        call: "Call",
+                        write: "Write"
+                    }
+                })
+            })
+    }, [lang]);
+
+    useEffect(() => {
         console.log("fetch contacts");
         fetch("/content/contacts.json")
             .then((res) => res.json())
@@ -158,7 +183,7 @@ export const DataProvider = ({ children }) => {
     }, [lang]);
 
     return (
-        <DataContext.Provider value={{ main, header, footer, lang, tours, tourTranslations, contacts, setLang }}>
+        <DataContext.Provider value={{ main, header, footer, lang, tours, tour, tourTranslations, contacts, setLang }}>
             {children}
         </DataContext.Provider>
     );

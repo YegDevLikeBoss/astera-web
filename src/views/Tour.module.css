@@ -18,6 +18,10 @@
     .imgOverlay {
         order: 2;
     }
+
+    .contactLinks {
+        flex-direction: column;
+    }
 }
 
 @media screen and (min-width: 768px) {
@@ -46,6 +50,10 @@
 
     .imgOverlay {
         order: 1;
+    }
+
+    .contactLinks {
+        flex-direction: row;
     }
 }
 
@@ -315,4 +323,65 @@
 
 .dayEndOdd {
     background-color: var(--color-main);
+}
+
+.contactSection {
+    background: #2B7FFF;
+    background: linear-gradient(180deg, var(--color-main) 0%, var(--color-main-lt) 100%);
+    width: 100%;
+}
+
+.contactContainer {
+    padding-inline: calc(var(--spacing) * 6);
+    padding-block: var(--padding-v);
+    max-width: var(--container-md);
+    text-align: center;
+}
+
+.contactTitle {
+    font-size: var(--text-4xl);
+    line-height: calc(2.5/2.25);
+    font-weight: var(--font-weight-medium);
+    color: white;
+}
+
+.contactDescription {
+    margin-top: 24px;
+    opacity: 0.9;
+    font-size: var(--text-xl);
+    line-height: calc(1.75/1.25);
+    color: white;
+}
+
+.contactLinks {
+    margin-top: 32px;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.contactLink {
+    padding: 16px 32px;
+    border-radius: 8px;
+    font-size: var(--text-lg);
+    line-height: calc(1.75/1.125);
+    transition-duration: var(--default-transition-duration);
+    text-overflow: clip;
+}
+
+.contactCallLink {
+    color: white;
+    background-color: var(--color-accent);
+}
+
+.contactCallLink:hover {
+    background-color: var(--color-accent-dk);
+}
+
+.contactMailLink {
+    color: var(--color-main);
+    background-color: white;
+}
+
+.contactMailLink:hover {
+    background-color: var(--grey-xlt);
 }

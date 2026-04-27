@@ -30,14 +30,14 @@ export default function Tours() {
                         <h1 className={style.mainTitle}>{t(tour.title, tourTranslations)}</h1>
                         <p className={style.mainDescription}>{t(tour.description, tourTranslations)}</p>
                         <div className={`flex center ${style.mainItems}`}>
-                            <div className={`flex flex-row center ${style.mainItem}`}>
+                            {tour.duration ? <div className={`flex flex-row center ${style.mainItem}`}>
                                 <Icon variant="square" size="24" iconGrowFactor={1} noPadding={true} icon={calendarIcon}></Icon>
                                 <p className={style.mainItemText}>{t(tour.duration, tourTranslations)}</p>
-                            </div>
-                            <div className={`flex flex-row center ${style.mainItem}`}>
+                            </div> : null}
+                            {tour.visitors ? <div className={`flex flex-row center ${style.mainItem}`}>
                                 <Icon variant="square" size="24" iconGrowFactor={1} noPadding={true} icon={peopleIcon}></Icon>
                                 <p className={style.mainItemText}>{t(tour.visitors, tourTranslations)}</p>
-                            </div>
+                            </div> : null}
                         </div>
                     </div>
                 </div>
@@ -70,7 +70,7 @@ export default function Tours() {
                                 </ul>
                                 <div className={`${style.dayItem} ${even ? style.dayItemEven : style.dayItemOdd}`}>
                                     {
-                                        day.stops.map(stop =>
+                                        day.stops ? day.stops.map(stop =>
                                             <div className={`${style.daySummary} ${even ? style.daySummaryEven : style.daySummaryOdd}`}>
                                                 <h3 className={style.daySummaryTitle}>{t(stop.title, tourTranslations)}</h3>
                                                 <ul className={style.daySummaryList}>
@@ -81,10 +81,10 @@ export default function Tours() {
                                                     }
                                                 </ul>
                                             </div>
-                                        )
+                                        ) : null
                                     }
                                 </div>
-                                <p className={`${style.dayEnd} ${even ? style.dayEndEven : style.dayEndOdd}`}>{t(day.end, tourTranslations)}</p>
+                                {day.end ? <p className={`${style.dayEnd} ${even ? style.dayEndEven : style.dayEndOdd}`}>{t(day.end, tourTranslations)}</p> : null}
                             </div>
                         </div>
                     </section>)

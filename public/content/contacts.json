@@ -1,12 +1,11 @@
 {
     "content": {
         "phone": [
-            "+995 5555535",
-            "+995 5555535"
+            "+374-10-500166",
+            "+374-91-537815"
         ],
         "email": [
-            "ltd@gmail.com",
-            "ltd.@gmail.com"
+            ""
         ],
         "address": [
             "address1",
@@ -28,28 +27,28 @@
         ],
         "translations": {
             "en": {
-                "address1": "Yerevan, street 101",
+                "address1": "Yerevan Mashtotsi Ave., 7/3 Building",
                 "address2": "",
                 "working-hour1": "",
                 "working-hour2": "",
                 "working-hour3": ""
             },
             "ru": {
-                "address1": "Ереван улица 101",
+                "address1": "Ереван, пр. Маштоца, 7/3",
                 "address2": "",
                 "working-hour1": "",
                 "working-hour2": "",
                 "working-hour3": ""
             },
             "am": {
-                "address1": "Երևան փողոց 101",
+                "address1": "Երևան Մաշտոցի պող., 7/3 շենք ",
                 "address2": "",
                 "working-hour1": "",
                 "working-hour2": "",
                 "working-hour3": ""
             },
             "ge": {
-                "address1": "ერევანი ქუჩა 101",
+                "address1": "ერევანი, მაშტოცის გ., 7/3",
                 "address2": "",
                 "working-hour1": "",
                 "working-hour2": "",

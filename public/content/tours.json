@@ -59,6 +59,115 @@
                     ],
                     "end": "tour1.day2.end",
                     "cover_url": "https://images.unsplash.com/photo-1536882832344-45770c047561?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
+                },
+                {
+                    "id": 3,
+                    "title": "tour1.day3.title",
+                    "plans": [
+                        "tour1.day3.plan1",
+                        "tour1.day3.plan2"
+                    ],
+                    "stops": [
+                        {
+                            "title": "tour1.day3.stop1.title",
+                            "plans": [
+                                "tour1.day3.stop1.plan1",
+                                "tour1.day3.stop1.plan2"
+                            ]
+                        },
+                        {
+                            "title": "tour1.day3.stop2.title",
+                            "plans": [
+                                "tour1.day3.stop2.plan1"
+                            ]
+                        }
+                    ],
+                    "end": "tour1.day3.end",
+                    "cover_url": "https://images.unsplash.com/photo-1764421225836-38ee86679e00?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
+                },
+                {
+                    "id": 4,
+                    "title": "tour1.day4.title",
+                    "plans": [
+                        "tour1.day4.plan1",
+                        "tour1.day4.plan2",
+                        "tour1.day4.plan3"
+                    ],
+                    "stops": [
+                        {
+                            "title": "tour1.day4.stop1.title",
+                            "plans": [
+                                "tour1.day4.stop1.plan1",
+                                "tour1.day4.stop1.plan2"
+                            ]
+                        },
+                        {
+                            "title": "tour1.day4.stop2.title",
+                            "plans": [
+                                "tour1.day4.stop2.plan1"
+                            ]
+                        }
+                    ],
+                    "end": "tour1.day4.end",
+                    "cover_url": "https://images.unsplash.com/photo-1762007275508-ac986ff0f2ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
+                },
+                {
+                    "id": 5,
+                    "title": "tour1.day5.title",
+                    "plans": [
+                        "tour1.day5.plan1",
+                        "tour1.day5.plan2"
+                    ],
+                    "stops": [
+                        {
+                            "title": "tour1.day5.stop1.title",
+                            "plans": [
+                                "tour1.day5.stop1.plan1",
+                                "tour1.day5.stop1.plan2",
+                                "tour1.day5.stop1.plan3",
+                                "tour1.day5.stop1.plan4"
+                            ]
+                        }
+                    ],
+                    "end": "tour1.day5.end",
+                    "cover_url": "https://images.unsplash.com/photo-1606663967575-8ca32425b97b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
+                },
+                {
+                    "id": 6,
+                    "title": "tour1.day6.title",
+                    "plans": [
+                        "tour1.day6.plan1",
+                        "tour1.day6.plan2"
+                    ],
+                    "stops": [
+                        {
+                            "title": "tour1.day6.stop1.title",
+                            "plans": [
+                                "tour1.day6.stop1.plan1",
+                                "tour1.day6.stop1.plan2",
+                                "tour1.day6.stop1.plan3"
+                            ]
+                        },
+                        {
+                            "title": "tour1.day6.stop2.title",
+                            "plans": [
+                                "tour1.day6.stop2.plan1"
+                            ]
+                        }
+                    ],
+                    "end": "tour1.day6.end",
+                    "cover_url": "https://images.unsplash.com/photo-1695571803214-9e6820bffce7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
+                },
+                {
+                    "id": 7,
+                    "title": "tour1.day7.title",
+                    "plans": [
+                        "tour1.day7.plan1",
+                        "tour1.day7.plan2",
+                        "tour1.day7.plan3",
+                        "tour1.day7.plan4"
+                    ],
+                    "cover_url": "https://images.unsplash.com/photo-1656080219302-07d7b5f7fb31?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
                 }
             ]
         },
@@ -66,8 +175,6 @@
             "id": 2,
             "title": "tour2.title",
             "description": "tour2.description",
-            "duration": "tour2.duration",
-            "visitors": "tour2.visitors",
             "cover_url": null,
             "days": [
                 {

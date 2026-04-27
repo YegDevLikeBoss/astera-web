@@ -65,7 +65,7 @@
     height: inherit;
     position: absolute;
     inset: 0;
-    background-image: linear-gradient(to top in oklab, oklab(0 0 0 / 0.9) 0%, oklab(0 0 0 / 0.5) 50%, oklab(0 0 0 / 0.3) 100%);
+    background-image: linear-gradient(to top, oklab(0 0 0 / 0.9) 0%, oklab(0 0 0 / 0.5) 50%, oklab(0 0 0 / 0.3) 100%);
 }
 
 .mainContainer {

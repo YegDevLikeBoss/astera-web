@@ -1,7 +1,7 @@
 .header {
     background-color: var(--color-main);
     height: var(--header-offset);
-    position: fixed;
+    position: sticky;
     top: 0;
     left: 0;
     z-index: 100;
@@ -22,8 +22,7 @@
 }
 
 .logo {
-    display: block;
-    width: 100%;
+    width: auto;
     height: 100%;
 }
 
@@ -48,7 +47,8 @@
 .languageButton {
     border: 0px solid transparent;
     border-radius: 10px;
-    background-color: color-mix(in oklab, white 10%, transparent);
+    background-color: rgba(255, 255, 255, 0.1);
+    ;
     padding: 8px 16px;
     transition-duration: var(--default-transition-duration);
     font-size: var(--text-base);
@@ -60,7 +60,7 @@
 }
 
 .languageButton:hover {
-    background-color: color-mix(in oklab, white 20%, transparent);
+    background-color: rgba(255, 255, 255, 0.2);
 }
 
 .languageButtonContent {

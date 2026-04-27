@@ -1,5 +1,7 @@
 import { useParams } from "react-router";
 import { useData, t } from "../store";
+import Icon, { } from "../components/Icon";
+import style from "./Tour.module.css";
 
 export default function Tours() {
     const { tours, tourTranslations } = useData();
@@ -7,6 +9,9 @@ export default function Tours() {
     let params = useParams();
     let tourId = params.id;
     const tour = tours?.content.find(t => t.id === Number(tourId));
+
+    const calendarIcon = "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 2v4\"></path><path d=\"M16 2v4\"></path><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"></rect><path d=\"M3 10h18\"></path></svg>"
+    const peopleIcon = "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"></path><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"></path></svg>"
 
     if (!tours) {
         return <div>Loading...</div>;
@@ -17,61 +22,73 @@ export default function Tours() {
     }
 
     return (
-        <div>
-            <div>
-                <h1>{t(tour.title, tourTranslations)}</h1>
-                <p>{t(tour.description, tourTranslations)}</p>
-                <div>
-                    <img src={(tour.cover_url !== undefined && tour.cover_url !== null) ? tour.cover_url : fallbackImage} style={{ maxWidth: "150px" }} alt="" />
-                    <div>
-                        <div>
-                            {/**icon */}
-                            <p>{t(tour.duration, tourTranslations)}</p>
-                        </div>
-                        <div>
-                            {/**icon */}
-                            <p>{t(tour.visitors, tourTranslations)}</p>
+        <div className={`flex flex-col center`}>
+            <section className={`flex flex-col center ${style.mainSection}`}>
+                <img src={(tour.cover_url !== undefined && tour.cover_url !== null) ? tour.cover_url : fallbackImage} alt="" />
+                <div className={`flex flex-col center ${style.mainOverlay}`}>
+                    <div className={`flex flex-col center ${style.mainContainer}`}>
+                        <h1 className={style.mainTitle}>{t(tour.title, tourTranslations)}</h1>
+                        <p className={style.mainDescription}>{t(tour.description, tourTranslations)}</p>
+                        <div className={`flex center ${style.mainItems}`}>
+                            <div className={`flex flex-row center ${style.mainItem}`}>
+                                <Icon variant="square" size="24" iconGrowFactor={1} noPadding={true} icon={calendarIcon}></Icon>
+                                <p className={style.mainItemText}>{t(tour.duration, tourTranslations)}</p>
+                            </div>
+                            <div className={`flex flex-row center ${style.mainItem}`}>
+                                <Icon variant="square" size="24" iconGrowFactor={1} noPadding={true} icon={peopleIcon}></Icon>
+                                <p className={style.mainItemText}>{t(tour.visitors, tourTranslations)}</p>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </section>
             {
-                tour.days.map(day =>
-                    <div key={day.id}>
-                        <img src={(day.cover_url !== undefined && day.cover_url !== null) ? day.cover_url : fallbackImage} style={{ maxWidth: "150px" }} alt="" />
-                        <div>
-                            <div>
-                                <p>{day.id}</p>
-                                <h2>{t(day.title, tourTranslations)}</h2>
+                tour.days.map((day, index) => {
+                    let even = index % 2 === 0
+                    return (<section className={`${style.daySection} ${even ? style.daySectionEven : style.daySectionOdd}`} style={even ? {
+                        backgroundImage: `url(${(day.cover_url !== undefined && day.cover_url !== null) ? day.cover_url : fallbackImage})`
+                    } : null}>
+                        {!even ? < div >
+                            <div className={style.dayImageOdd}>
+                                <img src={(day.cover_url !== undefined && day.cover_url !== null) ? day.cover_url : fallbackImage} alt="" />
                             </div>
-                            <ul>
-                                {
-                                    day.plans.map(plan =>
-                                        <li>{t(plan, tourTranslations)}</li>
-                                    )
-                                }
-                            </ul>
-                            <div>
-                                {
-                                    day.stops.map(stop =>
-                                        <div>
-                                            <h3>{t(stop.title, tourTranslations)}</h3>
-                                            <ul>
-                                                {
-                                                    stop.plans.map(stopPlan =>
-                                                        <li>{t(stopPlan, tourTranslations)}</li>
-                                                    )
-                                                }
-                                            </ul>
-                                        </div>
-                                    )
-                                }
+                        </div> : null}
+                        <div className={`flex flex-col center ${style.dayOverlay} ${even ? style.dayOverlayEven : style.dayOverlayOdd}`}>
+                            <div className={`flex flex-col ${style.dayContainer}`}>
+                                <div className={`flex flex-row center ${style.dayTitleBox}`} >
+                                    <p className={`flex flex-col center ${style.dayNumber}`}>{index + 1}</p>
+                                    <h2 className={`${style.dayTitle} ${even ? style.dayTitleEven : style.dayTitleOdd}`}>{t(day.title, tourTranslations)}</h2>
+                                </div>
+                                <ul className={style.dayBegining}>
+                                    {
+                                        day.plans.map(plan =>
+                                            <li className={`${style.dayBeginingItem} ${even ? style.dayBeginingItemEven : style.dayBeginingItemOdd}`}>{t(plan, tourTranslations)}</li>
+                                        )
+                                    }
+                                </ul>
+                                <div className={`${style.dayItem} ${even ? style.dayItemEven : style.dayItemOdd}`}>
+                                    {
+                                        day.stops.map(stop =>
+                                            <div className={`${style.daySummary} ${even ? style.daySummaryEven : style.daySummaryOdd}`}>
+                                                <h3 className={style.daySummaryTitle}>{t(stop.title, tourTranslations)}</h3>
+                                                <ul className={style.daySummaryList}>
+                                                    {
+                                                        stop.plans.map(stopPlan =>
+                                                            <li className={`${style.daySummaryListItem} ${even ? style.daySummaryListItemEven : style.daySummaryListItemOdd}`}>{t(stopPlan, tourTranslations)}</li>
+                                                        )
+                                                    }
+                                                </ul>
+                                            </div>
+                                        )
+                                    }
+                                </div>
+                                <p className={`${style.dayEnd} ${even ? style.dayEndEven : style.dayEndOdd}`}>{t(day.end, tourTranslations)}</p>
                             </div>
-                            <p>{t(day.end, tourTranslations)}</p>
                         </div>
-                    </div>
+                    </section>)
+                }
                 )
             }
-        </div>
+        </div >
     )
 }

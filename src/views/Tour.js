@@ -48,7 +48,7 @@ export default function Tours() {
                     return (<section className={`${style.daySection} ${even ? style.daySectionEven : style.daySectionOdd}`} style={even ? {
                         backgroundImage: `url(${(day.cover_url !== undefined && day.cover_url !== null) ? day.cover_url : fallbackImage})`
                     } : null}>
-                        {!even ? < div >
+                        {!even ? < div className={style.imgOverlay}>
                             <div className={style.dayImageOdd}>
                                 <img src={(day.cover_url !== undefined && day.cover_url !== null) ? day.cover_url : fallbackImage} alt="" />
                             </div>

@@ -2,11 +2,50 @@
     .mainItems {
         flex-direction: column;
     }
+
+    .daySummaryEven {
+        max-width: 100%;
+    }
+
+    .dayItemEven {
+        flex-direction: column;
+    }
+
+    .dayOverlayOdd {
+        order: 1;
+    }
+
+    .imgOverlay {
+        order: 2;
+    }
 }
 
 @media screen and (min-width: 768px) {
     .mainItems {
         flex-direction: row;
+    }
+
+    .daySummaryEven {
+        flex: 1 1 0;
+        min-width: calc(50% - calc(var(--day-item-gap) / 2));
+        max-width: calc(50% - calc(var(--day-item-gap) / 2));
+    }
+
+    .dayItemEven {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .daySectionOdd {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dayOverlayOdd {
+        order: 2;
+    }
+
+    .imgOverlay {
+        order: 1;
     }
 }
 
@@ -86,9 +125,10 @@
     max-width: var(--container-lg);
     background-color: white;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: calc(var(--spacing)*12);
     align-items: center;
+    padding-block: var(--padding-v);
+    padding-inline: calc(var(--spacing) * 6);
 }
 
 .dayImageOdd {
@@ -105,11 +145,12 @@
 
 .dayOverlayEven {
     background-color: color-mix(in oklab, black 60%, transparent);
+    padding-block: var(--padding-v);
+    padding-inline: calc(var(--spacing) * 6);
 }
 
 .dayOverlayOdd {
     background-color: transparent;
-    order: 2;
 }
 
 .dayContainer {
@@ -117,8 +158,6 @@
     align-items: start;
     max-width: var(--container-lg);
     width: 100%;
-    padding-block: var(--padding-v);
-    padding-inline: calc(var(--spacing) * 6);
 }
 
 .dayTitleBox {
@@ -189,11 +228,6 @@
     margin-top: 32px;
 }
 
-.dayItemEven {
-    flex-direction: row;
-    flex-wrap: wrap;
-}
-
 .dayItemOdd {
     flex-direction: column;
 }
@@ -204,9 +238,6 @@
 }
 
 .daySummaryEven {
-    flex: 1 1 0;
-    min-width: calc(50% - calc(var(--day-item-gap) / 2));
-    max-width: calc(50% - calc(var(--day-item-gap) / 2));
     backdrop-filter: blur(8px);
     background-color: color-mix(in oklab, white 10%, transparent);
     color: white;

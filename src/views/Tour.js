@@ -55,9 +55,11 @@ export default function Tours() {
                         </div> : null}
                         <div className={`flex flex-col center ${style.dayOverlay} ${even ? style.dayOverlayEven : style.dayOverlayOdd}`}>
                             <div className={`flex flex-col ${style.dayContainer}`}>
-                                <div className={`flex flex-row center ${style.dayTitleBox}`} >
+                                <div className={`${style.dayTitleBox}`} >
                                     <p className={`flex flex-col center ${style.dayNumber}`}>{index + 1}</p>
-                                    <h2 className={`${style.dayTitle} ${even ? style.dayTitleEven : style.dayTitleOdd}`}>{t(day.title, tourTranslations)}</h2>
+                                    <div className={style.dayTitleWrapper}>
+                                        <h2 className={`${style.dayTitle} ${even ? style.dayTitleEven : style.dayTitleOdd}`}>{t(day.title, tourTranslations)}</h2>
+                                    </div>
                                 </div>
                                 <ul className={style.dayBegining}>
                                     {

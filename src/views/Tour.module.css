@@ -161,7 +161,12 @@
 }
 
 .dayTitleBox {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
     gap: 15px;
+    flex-shrink: 1;
+    min-width: 0px;
 }
 
 .dayNumber {
@@ -174,12 +179,21 @@
     justify-content: center;
     font-size: var(--text-2xl);
     line-height: calc(2/1.5);
+    min-width: 0px;
+}
+
+.dayTitleWrapper {
+    flex: 1 1 0px;
+    min-width: 0px;
+    flex-shrink: 1;
 }
 
 .dayTitle {
     font-size: var(--text-5xl);
     line-height: 1;
     font-weight: var(--font-weight-medium);
+    min-width: 0px;
+    flex-shrink: 1;
 }
 
 .dayTitleEven {

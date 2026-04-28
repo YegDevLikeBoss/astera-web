@@ -92,14 +92,17 @@ export default function Tours() {
                 )
             }
             <section className={`flex flex-col center ${style.contactSection}`}>
-                <div className={`flex flex-col center ${style.contactContainer}`}>
-                    <h2 className={style.contactTitle}>{tour.contact.question}</h2>
-                    <p className={style.contactDescription}>{tour.contact.message}</p>
-                    <div className={`flex center ${style.contactLinks}`}>
-                        {contacts.content.phone && contacts.content.phone[0] ? <a className={`${style.contactLink} ${style.contactCallLink}`} href={`tel:${contacts.content.phone[0]}`}>{tour.contact.call}: {contacts.content.phone[0]}</a> : null}
-                        {contacts.content.email && contacts.content.email[0] ? <a className={`${style.contactLink} ${style.contactMailLink}`} href={`mailto:${contacts.content.email[0]}`}>{tour.contact.write}: {contacts.content.email[0]}</a> : null}
-                    </div>
-                </div>
+                {tour && contacts ?
+                    <div className={`flex flex-col center ${style.contactContainer}`}>
+                        <h2 className={style.contactTitle}>{tour.contact.question}</h2>
+                        <p className={style.contactDescription}>{tour.contact.message}</p>
+
+                        <div className={`flex center ${style.contactLinks}`}>
+                            {contacts.content.phone && contacts.content.phone[0] ? <a className={`${style.contactLink} ${style.contactCallLink}`} href={`tel:${contacts.content.phone[0]}`}>{tour.contact.call}: {contacts.content.phone[0]}</a> : null}
+                            {contacts.content.email && contacts.content.email[0] ? <a className={`${style.contactLink} ${style.contactMailLink}`} href={`mailto:${contacts.content.email[0]}`}>{tour.contact.write}: {contacts.content.email[0]}</a> : null}
+                        </div>
+                    </div> : null
+                }
             </section>
         </div >
     )

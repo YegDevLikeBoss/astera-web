@@ -7,7 +7,7 @@ export default function MainTourCard({
     const fallbackImage = "/images/default/fallback_armenia.jpg"
 
     return (
-        <li className={style.container} style={{
+        <Link to={`/tours/${id}`} className={style.container} style={{
             backgroundImage: `url(${(cover_url !== undefined && cover_url !== null) ? cover_url : fallbackImage})`
         }}>
             <div className={style.textPanel}>
@@ -23,6 +23,6 @@ export default function MainTourCard({
                     <Link to={`/tours/${id}`} className={style.actionLink}>{more}</Link>
                 </div>
             </div>
-        </li >
+        </Link >
     )
 }
